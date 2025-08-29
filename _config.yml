@@ -1,0 +1,24 @@
+title: Ski Trip Preferences
+description: A questionnaire to help plan the perfect ski trip for your group
+url: https://your-github-username.github.io
+baseurl: /ski-pref
+
+# GitHub Pages settings
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Exclude files from processing
+exclude:
+  - README.md
+  - LICENSE
+  - node_modules/
+  - package*.json
+
+# Include files in processing
+include:
+  - responses/

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ski Trip Preferences</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎿 Ski Trip Preferences</h1>
+            <p>Help us plan the perfect ski trip by sharing your preferences!</p>
+        </header>
+
+        <div id="returning-user-message" class="returning-user-message" style="display: none;">
+            <p>🎉 Welcome back! Your previous responses have been loaded. You can update them below.</p>
+        </div>
+
+        <form id="preferencesForm">
+            <div class="form-group">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-section">
+                <h2>💰 Budget</h2>
+                <p>Per person budget for: accommodation, lift passes, ski rentals, car rental.</p>
+                <p>Does NOT include flights and daily expenses</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="budget" value="under-400" required> Under €400</label>
+                    <label><input type="radio" name="budget" value="400-600"> €400-600</label>
+                    <label><input type="radio" name="budget" value="600-800"> €600-800</label>
+                    <label><input type="radio" name="budget" value="800-1000"> €800-1000</label>
+                    <label><input type="radio" name="budget" value="no-preference"> No preference</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>🌙 Number of Nights</h2>
+                <p>Select your preferred trip duration (select multiple if flexible).</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="nights" value="3"> 3 nights</label>
+                    <label><input type="checkbox" name="nights" value="4"> 4 nights</label>
+                    <label><input type="checkbox" name="nights" value="5"> 5 nights</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>🍻 Après-ski & Nightlife</h2>
+                <p>How important is the nightlife and après-ski scene to you?</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="nightlife" value="not-important" required> Not important</label>
+                    <label><input type="radio" name="nightlife" value="nice-to-have"> Nice to have</label>
+                    <label><input type="radio" name="nightlife" value="must-have"> Must have</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>🏨 Accommodation Comfort/Style</h2>
+                <p>What style of accommodation do you prefer (select all that apply)?</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="accommodation" value="shared-4"> Shared between the 4 of us</label>
+                    <label><input type="checkbox" name="accommodation" value="private-2"> 2 private rooms</label>
+                    <label><input type="checkbox" name="accommodation" value="bunk-beds"> Bunk beds</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>📍 Accommodation Location</h2>
+                <p>Where would you prefer the accommodation to be located (select all that apply)?</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="location" value="ski-in-out"> Ski in/ski out</label>
+                    <label><input type="checkbox" name="location" value="away-from-slopes"> Away from slopes</label>
+                    <label><input type="checkbox" name="location" value="close-to-town"> Close to town/nightlife</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>🎿 Ski Lessons</h2>
+                <p>What are your ski lesson preferences?</p>
+                <div class="radio-group">
+                    <label><input type="radio" name="lessons" value="dont-care" required> Don't care</label>
+                    <label><input type="radio" name="lessons" value="nice-to-have"> Nice to have</label>
+                    <label><input type="radio" name="lessons" value="must-have"> Must have</label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>💭 Additional Comments</h2>
+                <p>Any other preferences or requirements for the trip?</p>
+                <textarea name="comments" rows="4" placeholder="Any dietary restrictions, specific resort preferences, travel dates, etc."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Preferences</button>
+        </form>
+
+        <div id="success-message" class="success-message" style="display: none;">
+            <h3>✅ Thank you!</h3>
+            <p>Your preferences have been recorded successfully.</p>
+            <p><a href="summary.html">View all responses →</a></p>
+        </div>
+
+        <div id="error-message" class="error-message" style="display: none;">
+            <h3>❌ Oops!</h3>
+            <p>There was an error submitting your preferences. Please try again.</p>
+        </div>
+
+        <footer>
+            <p><a href="summary.html">View Summary of All Responses</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

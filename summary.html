@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ski Trip Preferences - Summary</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .summary-container {
+            max-width: 1200px;
+        }
+        
+        .response-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .response-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+        
+        .response-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #f1f3f4;
+            padding-bottom: 10px;
+        }
+        
+        .preference-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .preference-label {
+            font-weight: 600;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .preference-value {
+            color: #333;
+            font-size: 0.95rem;
+        }
+        
+        .comparison-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .comparison-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e1e5e9;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f0f2ff;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .no-responses {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+        }
+        
+        .ranking-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        
+        .ranking-badge {
+            background: #667eea;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .export-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-weight: 500;
+        }
+        
+        .export-btn:hover {
+            background: #218838;
+        }
+        
+        .consensus-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #fff5f5;
+            border-radius: 12px;
+            border: 2px solid #ff6b6b;
+        }
+        
+        .consensus-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .consensus-items {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .consensus-item {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        
+        .disagreement-item {
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .consensus-category {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+        
+        .disagreement-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .option-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .consensus-value {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .respondent-badge {
+            background: #ff6b6b;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        
+        .no-consensus {
+            text-align: center;
+            color: #28a745;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container summary-container">
+        <header>
+            <h1>📊 Ski Trip Preferences Summary</h1>
+            <p>Compare everyone's preferences to find the perfect trip!</p>
+            
+        </header>
+
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading responses...</p>
+        </div>
+
+        <div id="no-responses" class="no-responses" style="display: none;">
+            <h3>No responses yet</h3>
+            <p>Be the first to <a href="index.html">submit your preferences!</a></p>
+        </div>
+
+        <div id="responses-content" style="display: none;">
+            <div class="comparison-section">
+                <h2>Quick Comparison</h2>
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table" id="comparison-table">
+                        <thead id="comparison-header">
+                        </thead>
+                        <tbody id="comparison-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="consensus-section">
+                <h2>⚖️ Points to Discuss</h2>
+                <div id="consensus-items" class="consensus-items">
+                </div>
+            </div>
+
+            
+        </div>
+
+        <footer>
+            <p><a href="index.html">← Submit New Response</a></p>
+        </footer>
+    </div>
+
+    <script>
+        let allResponses = [];
+
+        async function loadResponses() {
+            try {
+                const response = await fetch('/.netlify/functions/get-responses');
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch responses: ${response.statusText}`);
+                }
+                allResponses = await response.json();
+            } catch (error) {
+                console.error('Error loading responses:', error);
+                // You could add a fallback to local storage here if you want
+            }
+
+            displayResponses();
+        }
+
+        function displayResponses() {
+            const loading = document.getElementById('loading');
+            const noResponses = document.getElementById('no-responses');
+            const responsesContent = document.getElementById('responses-content');
+
+            loading.style.display = 'none';
+
+            if (allResponses.length === 0) {
+                noResponses.style.display = 'block';
+                return;
+            }
+
+            responsesContent.style.display = 'block';
+            createComparisonTable();
+            findConsensusPreferences();
+        }
+
+        function createComparisonTable() {
+            const header = document.getElementById('comparison-header');
+            const body = document.getElementById('comparison-body');
+
+            const categories = ['budget', 'nights', 'nightlife', 'accommodation', 'location', 'lessons', 'comments'];
+            const categoryLabels = {
+                'budget': 'Budget',
+                'nights': 'Number of Nights',
+                'nightlife': 'Nightlife',
+                'accommodation': 'Accommodation Style',
+                'location': 'Accommodation Location',
+                'lessons': 'Ski Lessons',
+                'comments': 'Additional Comments'
+            };
+
+            header.innerHTML = `
+                <tr>
+                    <th>Category</th>
+                    ${allResponses.map((_, i) => `<th>Response ${i + 1}</th>`).join('')}
+                </tr>
+            `;
+
+            body.innerHTML = categories.map(category => `
+                <tr>
+                    <td style="font-weight: 600;">${categoryLabels[category]}</td>
+                    ${allResponses.map(response => `<td>${formatPreferenceValue(category, response[category])}</td>`).join('')}
+                </tr>
+            `).join('');
+        }
+
+        function formatPreferenceValue(category, value) {
+            if (value === undefined || value === null || value === '') return 'Not specified';
+            
+            // Handle array values from checkboxes
+            if (Array.isArray(value)) {
+                return value.map(v => formatPreferenceValue(category, v)).join(',<br>');
+            }
+
+            const mappings = {
+                budget: {
+                    'under-400': 'Under €400',
+                    '400-600': '€400-600',
+                    '600-800': '€600-800',
+                    '800-1000': '€800-1000',
+                    'no-preference': 'No preference'
+                },
+                nights: {
+                    '3': '3 nights',
+                    '4': '4 nights',
+                    '5': '5 nights'
+                },
+                nightlife: {
+                    'not-important': 'Not important',
+                    'nice-to-have': 'Nice to have',
+                    'must-have': 'Must have'
+                },
+                accommodation: {
+                    'shared-4': 'Shared (4 ppl)',
+                    'private-2': '2 private rooms',
+                    'bunk-beds': 'Bunk beds'
+                },
+                location: {
+                    'ski-in-out': 'Ski in/ski out',
+                    'away-from-slopes': 'Away from slopes',
+                    'close-to-town': 'Close to town'
+                },
+                lessons: {
+                    'dont-care': "Don't care",
+                    'nice-to-have': 'Nice to have',
+                    'must-have': 'Must have'
+                }
+            };
+
+            return mappings[category]?.[value] || value;
+        }
+
+        function findConsensusPreferences() {
+            const consensusContainer = document.getElementById('consensus-items');
+            if (allResponses.length < 2) {
+                consensusContainer.innerHTML = '<div class="no-consensus">Need at least 2 responses to compare</div>';
+                return;
+            }
+
+            const categories = ['budget', 'nights', 'nightlife', 'accommodation', 'location', 'lessons'];
+            const categoryLabels = {
+                'budget': 'Budget',
+                'nights': 'Number of Nights',
+                'nightlife': 'Nightlife',
+                'accommodation': 'Accommodation Style',
+                'location': 'Accommodation Location',
+                'lessons': 'Ski Lessons'
+            };
+
+            const disagreementItems = [];
+
+            categories.forEach(category => {
+                const responseValues = {};
+                
+                // Collect all unique responses for this category
+                allResponses.forEach((response, index) => {
+                    const value = response[category];
+                    if (value) {
+                        let valueKey;
+                        if (Array.isArray(value)) {
+                            valueKey = value.sort().join(',');
+                        } else {
+                            valueKey = value;
+                        }
+                        
+                        if (!responseValues[valueKey]) {
+                            responseValues[valueKey] = [];
+                        }
+                        responseValues[valueKey].push(index + 1);
+                    }
+                });
+
+                // Check if there's disagreement (more than one unique answer)
+                const uniqueAnswers = Object.keys(responseValues);
+                if (uniqueAnswers.length > 1) {
+                    const options = uniqueAnswers.map(key => {
+                        const formattedValue = key.includes(',') 
+                            ? key.split(',').map(v => formatPreferenceValue(category, v)).join(', ')
+                            : formatPreferenceValue(category, key);
+                        return {
+                            value: formattedValue,
+                            respondents: responseValues[key]
+                        };
+                    });
+                    
+                    disagreementItems.push({
+                        category: categoryLabels[category],
+                        options: options
+                    });
+                }
+            });
+
+            if (disagreementItems.length === 0) {
+                consensusContainer.innerHTML = '<div class="no-consensus">Great! Everyone agrees on all preferences! 🎉</div>';
+            } else {
+                consensusContainer.innerHTML = disagreementItems
+                    .map(item => `
+                        <div class="consensus-item disagreement-item">
+                            <div class="consensus-category">${item.category}:</div>
+                            <div class="disagreement-options">
+                                ${item.options.map(opt => `
+                                    <div class="option-group">
+                                        <span class="consensus-value">${opt.value}</span>
+                                        <span class="respondent-badge">Response ${opt.respondents.join(', ')}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadResponses);
+    </script>
+</body>
+</html>
